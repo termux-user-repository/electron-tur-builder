@@ -14,7 +14,7 @@ TERMUX_PKG_ON_DEVICE_BUILD_NOT_SUPPORTED=true
 TERMUX_PKG_AUTO_UPDATE=true
 
 termux_pkg_auto_update() {
-	local latest_version="$(. $TERMUX_PKG_BUILDER_DIR/../electron-43-host-tools/build.sh; echo ${TERMUX_PKG_VERSION})"
+	local latest_version="$(. "${TERMUX_PKG_BUILDER_DIR}/../electron-43-host-tools/build.sh"; echo "${TERMUX_PKG_VERSION#*:}")"
 
 	if ! termux_pkg_is_update_needed \
 		"${TERMUX_PKG_VERSION#*:}" "${latest_version}"; then
@@ -22,8 +22,7 @@ termux_pkg_auto_update() {
 		return 0
 	fi
 
-	termux_error_exit \
-		"Electron 43 version ${latest_version} is available. Please update manually."
+	termux_pkg_upgrade_version "${latest_version}"
 }
 
 __tur_setup_depot_tools() {
