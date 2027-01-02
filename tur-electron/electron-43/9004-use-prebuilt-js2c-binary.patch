@@ -11,7 +11,7 @@
  if (electron_js2c_toolchain == "") {
 --- a/electron/BUILD.gn
 +++ b/electron/BUILD.gn
-@@ -231,8 +231,13 @@
+@@ -309,8 +309,13 @@ action("electron_js2c") {
      ":electron_sandboxed_renderer_bundle",
      ":electron_utility_bundle",
      ":electron_worker_bundle",
@@ -25,7 +25,7 @@
  
    sources = [
      "$target_gen_dir/js2c/browser_init.js",
-@@ -248,10 +253,14 @@
+@@ -327,10 +332,14 @@ action("electron_js2c") {
    outputs = [ "$root_gen_dir/electron_natives.cc" ]
  
    script = "build/js2c.py"
@@ -51,7 +51,7 @@
  import("node.gni")
  import("$node_v8_path/gni/snapshot_toolchain.gni")
  import("$node_v8_path/gni/v8.gni")
-@@ -393,9 +394,11 @@
+@@ -597,9 +598,11 @@ template("node_gn_build") {
      script = "//electron/build/run-in-dir.py"
      deps = [
        ":node_js2c_original_fs",
@@ -64,7 +64,7 @@
  
      config_gypi = [ "$target_gen_dir/config.gypi" ]
      inputs = node_library_files +
-@@ -405,15 +408,19 @@
+@@ -609,15 +612,19 @@ template("node_gn_build") {
      outputs = [ "$target_gen_dir/node_javascript.cc" ]
  
      # Get the path to node_js2c executable of the host toolchain.
